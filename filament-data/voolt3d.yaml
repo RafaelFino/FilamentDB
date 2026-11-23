@@ -667,8 +667,8 @@ materials:
         o default do catálogo permanece 0.4mm.
         Auditoria de specs (ficha oficial do fabricante, PLA Outlet: nozzle 190-230°C,
         mesa 50-70°C, density 1.24 g/cm³, ±0.02mm): temperaturas e density já conferem;
-        diameter_tolerance preenchido. MVS mantido em 15 (fabricante declara "até 25
-        mm³/s"; política de MVS conservador).
+        diameter_tolerance preenchido. MVS 8 = decisão do usuário (fabricante declara "até 25
+        mm³/s"; em 14 houve sub-extrusão).
         Fonte: https://voolt3d.com.br/produtos/filamento-pla-outlet
         initial 220 -> 230: topo da faixa oficial p/ combater sub-extrusão reportada pelo usuário.
       nozzle:
@@ -679,17 +679,16 @@ materials:
         initial: 65
         temp: 60
       flow_ratio: 1.0
-      # MVS 15 -> 14: intermediário, não colar no teto (política conservadora
-      # nov/2026). Acima do CR PLA de entrada (12), abaixo do pico; produto
-      # outlet varia por lote.
-      max_volumetric_speed: 14
+      # MVS 14 -> 8: decisão do usuário (nov/2026). Em 14 houve problemas de
+      # sub-extrusão no PLA; todos os outlet ficam em 8, igual ao Velvet.
+      max_volumetric_speed: 8
       density: 1.24
       diameter_tolerance: "1.75±0.02mm"
       glass_transition_temp: 55
       recommendation: >
         PLA premium a preço de outlet, para quem não se importa com a cor (ela é
-        imprevisível). Mesma base dos PLA tradicionais Voolt3D, MVS 15 (conservador,
-        foco em qualidade). Quando escolher: protótipos e peças internas onde a cor
+        imprevisível). Mesma base dos PLA tradicionais Voolt3D, MVS 8 (igual ao Velvet,
+        por decisão do usuário após sub-extrusão em 14). Quando escolher: protótipos e peças internas onde a cor
         não importa e o custo pesa.
       color: Indefinida
       surface_finish: Standard
@@ -1050,7 +1049,7 @@ materials:
         técnica (a ficha do site diz 220-245°C; a caixa do carretel imprime até 260°C);
         usuário testou e relatou sub-extrusão resolvida a 270°C. Valor acima de qualquer
         especificação impressa; calibrar por lote. nozzle min 220 = ficha do site;
-        MVS 10 = decisão do usuário (ficha declara 20 mm³/s); bed 70, density 1.27, Tg 75-80,
+        MVS 8 = decisão do usuário (ficha declara 20 mm³/s; em 14 houve sub-extrusão); bed 70, density 1.27, Tg 75-80,
         tolerância ±0.02mm = ficha do site; flow_ratio 0.98 = SEM FONTE (igual ao HF),
         calibrar. Secagem não encontrada na ficha (campos omitidos).
         Fonte: https://www.voolt3d.com.br/filamentos/outlet/filamento-petg-outlet
@@ -1063,16 +1062,15 @@ materials:
         initial: 70
         temp: 70
       flow_ratio: 0.98
-      # MVS 10: carretéis outlet/troca de cor variam por lote; pior caso
-      # conservador (classe PETG ≤ 12, ficha declara 20). Mantido em 10 na
-      # revisão nov/2026 — produto outlet não deve subir ao teto sem fonte.
-      max_volumetric_speed: 10
+      # MVS 10 -> 8: decisão do usuário (nov/2026). Em 14 houve problemas de
+      # sub-extrusão; todos os outlet ficam em 8, igual ao Velvet.
+      max_volumetric_speed: 8
       density: 1.27
       diameter_tolerance: "1.75±0.02mm"
       glass_transition_temp: 75
       recommendation: >
         PETG de troca de cor a preço de outlet; a cor é imprevisível e o comportamento
-        varia por lote, por isso MVS 10 e bico a 270°C (decisão do usuário, acima da
+        varia por lote, por isso MVS 8 e bico a 270°C (decisão do usuário, acima da
         ficha, para evitar sub-extrusão). Quando escolher: peças onde a cor não importa
         e o custo pesa.
       color: Indefinida
