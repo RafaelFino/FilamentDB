@@ -1622,6 +1622,9 @@ def export_orca_filaments():
 # Orca faz upgrade de versão de config pra frente sem problema.
 ORCA_CONFIG_VERSION = "2.3.2.75"
 
+# Piso da primeira camada no export Orca (stock Orca/K2 usa 0.20 em todas as alturas).
+ORCA_MIN_INITIAL_LAYER_HEIGHT = 0.20
+
 # Orca process profiles inherit from the built-in K2 Standard profile
 ORCA_PROCESS_BASE = "0.20mm Standard @Creality K2 0.4 nozzle"
 
@@ -1843,6 +1846,13 @@ def export_orca_processes():
         # Exclusões propositais: flush_multiplier (rejeitado pelo CP; mantido fora
         # do Orca também), colunas [meta] e zaa_* (tratados em bloco próprio).
         initial_lh = initial_layer_height if initial_layer_height is not None else layer_height
+        # Orca-only: primeira camada nunca abaixo de 0.20 (padrão stock do Orca na
+        # K2). Camada inicial mais alta melhora a adesão na PEI em alturas finas.
+        # O export CP mantém initial == layer_height (invariante do CFS do CP).
+        try:
+            initial_lh = max(float(initial_lh), ORCA_MIN_INITIAL_LAYER_HEIGHT)
+        except (TypeError, ValueError):
+            pass
         set_2dp("initial_layer_print_height", initial_lh)
 
         # Parede

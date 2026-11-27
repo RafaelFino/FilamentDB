@@ -496,6 +496,12 @@ class OrcaProcessFieldCoverageTests(unittest.TestCase):
                 self.assertIn(
                     key, orca, f"{fname}: Orca sem campo de 2 casas '{key}'",
                 )
+                if key == "initial_layer_print_height":
+                    # Orca: piso 0.20 (adesão PEI); CP: == layer_height (CFS)
+                    self.assertAlmostEqual(
+                        float(orca[key]), max(float(cp[key]), 0.20), places=2,
+                        msg=f"{fname}: initial_layer_print_height Orca")
+                    continue
                 self.assertTrue(
                     self._same_value(cp[key], orca[key]),
                     f"{fname}: valor divergente CP×Orca em '{key}' "
